@@ -15,7 +15,7 @@ public class HttpClientTests : TestsBase
         Assert.IsNotNull(todos);
     }
     
-    private static IExternalDataService CreateExternalDataService()
+    private IExternalDataService CreateExternalDataService()
     {
         return CreateService<IExternalDataService>();
     }

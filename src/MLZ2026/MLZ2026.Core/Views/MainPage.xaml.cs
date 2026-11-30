@@ -1,4 +1,4 @@
-﻿namespace MLZ2026.Maui.App;
+﻿namespace MLZ2026.Core.Views;
 
 public partial class MainPage : ContentPage
 {

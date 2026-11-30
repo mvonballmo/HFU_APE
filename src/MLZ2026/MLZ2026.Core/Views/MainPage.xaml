@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModel="using:MLZ2026.Core.ViewModels"
-             x:Class="MLZ2026.Maui.App.MainPage"
+             x:Class="MLZ2026.Core.Views.MainPage"
              x:DataType="viewModel:TodoItemViewModel">
 
     <ScrollView>

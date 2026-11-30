@@ -23,7 +23,7 @@ public sealed class DialogServiceTests : TestsBase
         Assert.AreEqual(answer, true);
     }
 
-    private static IDialogService CreateDialogService()
+    private IDialogService CreateDialogService()
     {
         return CreateService<IDialogService>();
     }

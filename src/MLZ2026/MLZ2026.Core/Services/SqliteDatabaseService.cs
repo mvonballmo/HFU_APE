@@ -6,9 +6,11 @@ namespace MLZ2026.Core.Services;
 public class SqliteDatabaseService : IDatabaseService
 {
     private readonly SQLiteAsyncConnection _connection;
+    private readonly DatabaseServiceSettings _settings;
 
-    public SqliteDatabaseService()
+    public SqliteDatabaseService(DatabaseServiceSettings settings)
     {
+        _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         _connection = CreateConnection();
     }
 
@@ -54,7 +56,7 @@ public class SqliteDatabaseService : IDatabaseService
         return _connection.UpdateAsync(todoItem);
     }
 
-    private static SQLiteAsyncConnection CreateConnection()
+    private SQLiteAsyncConnection CreateConnection()
     {
         // TODO Do this somewhere else
         if (!Directory.Exists(DatabaseFolder))
@@ -63,7 +65,7 @@ public class SqliteDatabaseService : IDatabaseService
         }
 
         // TODO inject settings
-        var options = new SQLiteConnectionString(Path.Join(DatabaseFolder, "MLZ2026.db"), true);
+        var options = new SQLiteConnectionString(Path.Join(DatabaseFolder, _settings.Filename), true);
 
         return new SQLiteAsyncConnection(options);
     }

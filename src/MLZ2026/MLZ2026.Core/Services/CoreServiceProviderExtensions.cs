@@ -1,3 +1,5 @@
+using MLZ2026.Core.ViewModels;
+
 namespace MLZ2026.Core.Services;
 
 public static class CoreServiceProviderExtensions
@@ -7,7 +9,10 @@ public static class CoreServiceProviderExtensions
         return serviceCollection
             .AddSingleton<IDatabaseServiceFactory, SqliteDatabaseServiceFactory>()
             .AddSingleton<IExternalDataService, ExternalDataService>()
+            .AddSingleton<INetworkDetector, NetworkDetector>()
             .AddSingleton<IAppService, AppService>()
+            .AddSingleton<DatabaseServiceSettings>()
+            .AddTransient<TodoItemViewModel>()
             .AddHttpClient();
     }
 }
