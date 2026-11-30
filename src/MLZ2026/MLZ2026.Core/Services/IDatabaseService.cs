@@ -1,4 +1,4 @@
-using MLZ2026.Core.Model;
+using MLZ2026.Core.Models;
 using SQLite;
 
 namespace MLZ2026.Core.Services;

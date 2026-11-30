@@ -1,0 +1,26 @@
+using System.ComponentModel.DataAnnotations;
+using MLZ2026.Core.Models;
+
+namespace MLZ2026.Core.ViewModels;
+
+public class ViewTodoItem
+{
+    public static ViewTodoItem FromDatabaseTodoItem(TodoItem todoItem)
+    {
+        return new ViewTodoItem
+        {
+            Title = todoItem.Title,
+        };
+    }
+
+    public static TodoItem ToDatabaseTodoItem(ViewTodoItem todoItem)
+    {
+        return new TodoItem
+        {
+            Title = todoItem.Title,
+        };
+    }
+
+    [Required]
+    public string Title { get; set; } = "";
+}

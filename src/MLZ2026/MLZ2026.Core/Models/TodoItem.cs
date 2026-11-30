@@ -1,6 +1,6 @@
 using SQLite;
 
-namespace MLZ2026.Core.Model;
+namespace MLZ2026.Core.Models;
 
 public record TodoItem
 {
