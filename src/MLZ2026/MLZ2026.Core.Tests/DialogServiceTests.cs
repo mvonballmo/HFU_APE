@@ -1,4 +1,6 @@
-﻿namespace MLZ2026.Core.Tests;
+﻿using MLZ2026.Core.Services;
+
+namespace MLZ2026.Core.Tests;
 
 [TestFixture]
 public sealed class DialogServiceTests : TestsBase

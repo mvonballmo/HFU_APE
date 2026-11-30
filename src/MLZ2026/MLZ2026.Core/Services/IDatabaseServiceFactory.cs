@@ -1,4 +1,4 @@
-namespace MLZ2026.Core;
+namespace MLZ2026.Core.Services;
 
 public interface IDatabaseServiceFactory
 {

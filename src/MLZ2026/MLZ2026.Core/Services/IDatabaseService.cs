@@ -1,6 +1,7 @@
+using MLZ2026.Core.Model;
 using SQLite;
 
-namespace MLZ2026.Core;
+namespace MLZ2026.Core.Services;
 
 public interface  IDatabaseService
 {

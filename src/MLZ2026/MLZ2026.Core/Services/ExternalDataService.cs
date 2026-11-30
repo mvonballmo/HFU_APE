@@ -1,6 +1,7 @@
 using System.Text.Json;
+using MLZ2026.Core.Model;
 
-namespace MLZ2026.Core;
+namespace MLZ2026.Core.Services;
 
 class ExternalDataService : IExternalDataService
 {
