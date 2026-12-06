@@ -38,5 +38,5 @@ Die App soll ausgebaut werden, so dass nicht nur das Inkrementieren, sondern auc
 - `CounterStateTests` ausbauen.
 - `ICounterService.TryDecrement()` implementieren.
 - Tests in `CounterServiceTests` ausbauen.
-- Ein weiteres Button in `MainPage.xaml` einfügen, um dekrementieren zu können.
+- Ein weiterer Button in `MainPage.xaml` einfügen, um dekrementieren zu können.
 - Evtl. die bestehenden Methoden umbenennen (passt `OnCounterClicked()` noch?)

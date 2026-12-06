@@ -1,4 +1,3 @@
-using LZ1.Core;
 using LZ1.Core.Services;
 
 namespace LZ1.App.Services;
@@ -7,21 +6,18 @@ public class DialogService : IDialogService
 {
     public async Task<bool> AskAsync(string message)
     {
-        return !await GetMainPage().DisplayAlert("Confirm", message, "Yes", "No");
+        return !await GetMainPage().DisplayAlertAsync("Confirm", message, "Yes", "No");
     }
 
     public Task Show(string message)
     {
-        return GetMainPage().DisplayAlert("Message", message, "OK");
+        return GetMainPage().DisplayAlertAsync("Message", message, "OK");
     }
 
     private static Page GetMainPage()
     {
-        if (Application.Current != null && Application.Current.MainPage != null)
-        {
-            return Application.Current.MainPage;
-        }
+        var result = Application.Current?.Windows[0].Page;
 
-        throw new InvalidOperationException("DialogService.MainPage cannot be null.");
+        return result ?? throw new InvalidOperationException($"[{nameof(GetMainPage)}]: Could not find a page in the default window.");
     }
 }
