@@ -14,16 +14,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0db05e06-01c8-4dac-b059-28b3660fb70a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.LZK1/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.LZK1/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Core.Tests/LZK1.Core.Tests.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Core.Tests/LZK1.Core.Tests.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Core/LZK1.Core.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Core/LZK1.Core.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Maui/App.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Maui/App.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Maui/LZK1.Maui.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Maui/LZK1.Maui.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Maui/Platforms/MacCatalyst/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Maui/Platforms/MacCatalyst/Info.plist" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Maui/Platforms/iOS/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Maui/Platforms/iOS/Info.plist" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LZK1.Maui/Services/DialogService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/LZK1.Maui/Services/DialogService.cs" afterDir="false" />
-    </list>
+    <list default="true" id="0db05e06-01c8-4dac-b059-28b3660fb70a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,63 +23,66 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file:///var/folders/gg/4321k0jx6bq3r6yw7zvc6cbh0000gn/T/SourceGeneratedDocuments/DAD15CC74B78B818B382D819/Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.XamlGenerator/App.xaml.xsg.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4723653019646188E-165" />
-      <entry key="MS500" value="1.0804553314828052E-33" />
-      <entry key="S2" value="6.047759177678628E-9" />
-      <entry key="S5" value="6.931003807735246E-4" />
-      <entry key="S10" value="0.04212436178358758" />
-      <entry key="S30" value="0.9358914183327787" />
-      <entry key="S60" value="2.4265411411358406" />
-      <entry key="M2" value="4.772977122949415" />
-      <entry key="M5" value="9.87790990758109" />
-      <entry key="M10" value="14.933931536871382" />
-      <entry key="M15" value="17.865396581008426" />
-      <entry key="M30" value="21.993134253092553" />
-      <entry key="H1" value="24.704317793776635" />
-      <entry key="H2" value="26.270236492249783" />
-      <entry key="H4" value="27.113402383032977" />
-      <entry key="D1" value="27.849106218433306" />
-      <entry key="W1" value="27.97836565386182" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000000009338" />
+      <entry key="S5" value="1.0000387350734288" />
+      <entry key="S10" value="1.0062238372296461" />
+      <entry key="S30" value="1.195837903880486" />
+      <entry key="S60" value="1.7024440339954834" />
+      <entry key="M2" value="3.2574755369650505" />
+      <entry key="M5" value="8.228016903312959" />
+      <entry key="M10" value="13.924329620877469" />
+      <entry key="M15" value="17.391151607071883" />
+      <entry key="M30" value="22.4219809315057" />
+      <entry key="H1" value="25.807752227560826" />
+      <entry key="H2" value="27.789690462608185" />
+      <entry key="H4" value="28.864413054756042" />
+      <entry key="D1" value="29.80633763399666" />
+      <entry key="W1" value="29.972223933119373" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000022304778" />
-      <entry key="MS500" value="1.0186071382713275" />
-      <entry key="S2" value="1.3693345492831113" />
-      <entry key="S5" value="1.6729008926843842" />
-      <entry key="S10" value="1.8747638051202484" />
-      <entry key="S30" value="2.70332604024933" />
-      <entry key="S60" value="3.945763670445358" />
-      <entry key="M2" value="5.888177611705553" />
-      <entry key="M5" value="9.037705461752827" />
-      <entry key="M10" value="11.351548533098839" />
-      <entry key="M15" value="12.511263784303399" />
-      <entry key="M30" value="14.008539864861385" />
-      <entry key="H1" value="14.929836175324686" />
-      <entry key="H2" value="15.444408420684532" />
-      <entry key="H4" value="15.71681568215773" />
-      <entry key="D1" value="15.952030854836163" />
-      <entry key="W1" value="15.993128051881257" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.8005036819383284E-114" />
+      <entry key="S2" value="4.9929404977030565E-29" />
+      <entry key="S5" value="7.050321843449613E-12" />
+      <entry key="S10" value="3.84871653068822E-6" />
+      <entry key="S30" value="0.03435749955056033" />
+      <entry key="S60" value="0.4448285267421995" />
+      <entry key="M2" value="1.9770228191590018" />
+      <entry key="M5" value="5.840775258410928" />
+      <entry key="M10" value="9.125596592599564" />
+      <entry key="M15" value="10.816961520895061" />
+      <entry key="M30" value="13.025515570749713" />
+      <entry key="H1" value="14.39647171335442" />
+      <entry key="H2" value="15.166025813260593" />
+      <entry key="H4" value="15.574525227719466" />
+      <entry key="D1" value="15.927869559817703" />
+      <entry key="W1" value="15.989665297514708" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.1112079250529638E-9" />
-      <entry key="MS500" value="0.022935254770615133" />
-      <entry key="S2" value="0.6104921133062241" />
-      <entry key="S5" value="1.2380390852142151" />
-      <entry key="S10" value="1.6617665829437345" />
-      <entry key="S30" value="3.5165167101235046" />
-      <entry key="S60" value="6.286068489340818" />
-      <entry key="M2" value="10.599684371023445" />
-      <entry key="M5" value="18.878330979444563" />
-      <entry key="M10" value="26.261420402336213" />
-      <entry key="M15" value="30.358633552395233" />
-      <entry key="M30" value="35.991303354339074" />
-      <entry key="H1" value="39.62853305978442" />
-      <entry key="H2" value="41.71171022691415" />
-      <entry key="H4" value="42.828717489047946" />
-      <entry key="D1" value="43.80088216355389" />
-      <entry key="W1" value="43.97145716950639" />
+      <entry key="MS100" value="1.3847643361162735E-5" />
+      <entry key="MS500" value="0.10672721429890561" />
+      <entry key="S2" value="0.5715691677139398" />
+      <entry key="S5" value="0.7995510218494207" />
+      <entry key="S10" value="0.9000223306331699" />
+      <entry key="S30" value="1.188395811441054" />
+      <entry key="S60" value="2.114818185837793" />
+      <entry key="M2" value="5.201319262341633" />
+      <entry key="M5" value="14.039290630879524" />
+      <entry key="M10" value="23.02780498016633" />
+      <entry key="M15" value="28.190656575743283" />
+      <entry key="M30" value="35.43690876022543" />
+      <entry key="H1" value="40.198329113408526" />
+      <entry key="H2" value="42.9525965291012" />
+      <entry key="H4" value="44.43733216287522" />
+      <entry key="D1" value="45.733932794525984" />
+      <entry key="W1" value="45.96184986241537" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
