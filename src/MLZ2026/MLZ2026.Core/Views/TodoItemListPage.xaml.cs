@@ -1,10 +1,10 @@
 ﻿namespace MLZ2026.Core.Views;
 
-public partial class MainPage : ContentPage
+public partial class TodoItemListPage : ContentPage
 {
 	int count = 0;
 
-	public MainPage()
+	public TodoItemListPage()
 	{
 		InitializeComponent();
 	}

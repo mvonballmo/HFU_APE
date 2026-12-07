@@ -7,7 +7,7 @@ using DetailPage = MLZ2026.Core.Views.DetailPage;
 
 namespace MLZ2026.Core.ViewModels;
 
-public partial class TodoItemViewModel : ObservableObject
+public partial class TodoItemListViewModel : ObservableObject
 {
     [ObservableProperty] private ObservableCollection<ViewTodoItem> _items = [];
     [ObservableProperty] private bool _connected = true;
@@ -16,7 +16,7 @@ public partial class TodoItemViewModel : ObservableObject
     private readonly IDialogService _dialogService;
     private readonly IDatabaseServiceFactory _databaseServiceFactory;
 
-    public TodoItemViewModel(INetworkDetector networkDetector, IDialogService dialogService,
+    public TodoItemListViewModel(INetworkDetector networkDetector, IDialogService dialogService,
         IDatabaseServiceFactory databaseServiceFactory)
     {
         _networkDetector = networkDetector ?? throw new ArgumentNullException(nameof(networkDetector));

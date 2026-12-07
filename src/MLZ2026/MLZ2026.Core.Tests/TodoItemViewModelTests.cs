@@ -13,7 +13,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotAddEmptyText(string? text)
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
         viewModel.Title = text;
 
         viewModel.AddCommand.Execute(null);
@@ -35,7 +35,7 @@ public class MainViewModelTests : TestsBase
         await dataAccess.DeleteAll();
         await dataAccess.Insert(item);
 
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         Assert.That(viewModel.Items, Is.EquivalentTo(expectedItems));
     }
@@ -53,7 +53,7 @@ public class MainViewModelTests : TestsBase
 
         await dataAccess.DeleteAll();
 
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         Assert.That(viewModel.Items, Is.EquivalentTo(expectedItems));
     }
@@ -62,7 +62,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotAddWithoutInternet()
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
         _testNetworkDetector.NetworkAccess = NetworkAccess.None;
         viewModel.Title = "Foo";
 
@@ -75,7 +75,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotSelectEmptyText(string? text)
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         viewModel.SelectCommand.Execute(text);
 
@@ -86,7 +86,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotDeleteEmptyText(string? text)
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         viewModel.DeleteCommand.Execute(text);
 
@@ -97,7 +97,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotDeleteWithoutInternet()
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
         _testNetworkDetector.NetworkAccess = NetworkAccess.None;
 
         var item = viewModel.Items.Last();
@@ -111,7 +111,7 @@ public class MainViewModelTests : TestsBase
     public void TestCannotSelectWithoutInternet()
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
         _testNetworkDetector.NetworkAccess = NetworkAccess.None;
 
         var item = viewModel.Items.Last();
@@ -126,7 +126,7 @@ public class MainViewModelTests : TestsBase
     {
         Application.Current = new App();
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
         viewModel.Title = "Item 1";
 
         viewModel.AddCommand.Execute(null);
@@ -142,7 +142,7 @@ public class MainViewModelTests : TestsBase
     public void TestDeleteItem()
     {
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         var item = viewModel.Items.Last();
 
@@ -158,7 +158,7 @@ public class MainViewModelTests : TestsBase
         Application.Current = new App();
 
         var serviceProvider = CreateServiceProvider();
-        var viewModel = serviceProvider.GetRequiredService<TodoItemViewModel>();
+        var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
 
         var item = viewModel.Items.Last();
 

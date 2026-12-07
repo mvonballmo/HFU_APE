@@ -20,7 +20,7 @@
       <MauiXaml Update="Views\AppShell.xaml">
         <SubType>Designer</SubType>
       </MauiXaml>
-      <MauiXaml Update="Views\MainPage.xaml">
+      <MauiXaml Update="Views\TodoItemListPage.xaml">
         <SubType>Designer</SubType>
       </MauiXaml>
       <MauiXaml Update="Resources\Styles\Colors.xaml">
@@ -40,8 +40,8 @@
         <DependentUpon>AppShell.xaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
-      <Compile Update="Views\MainPage.xaml.cs">
-        <DependentUpon>MainPage.xaml</DependentUpon>
+      <Compile Update="Views\TodoItemListPage.xaml.cs">
+        <DependentUpon>TodoItemListPage.xaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
       <Compile Update="Views\DetailPage.xaml.cs">

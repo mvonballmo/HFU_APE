@@ -13,8 +13,8 @@ public static class CoreServiceProviderExtensions
             .AddSingleton<INetworkDetector, NetworkDetector>()
             .AddSingleton<IAppService, AppService>()
             .AddSingleton<DatabaseServiceSettings>()
-            .AddSingleton<TodoItemViewModel>()
-            .AddSingleton<MainPage>()
+            .AddSingleton<TodoItemListViewModel>()
+            .AddSingleton<TodoItemListPage>()
             .AddTransient<DetailPage>()
             .AddTransient<DetailViewModel>()
             .AddHttpClient();
