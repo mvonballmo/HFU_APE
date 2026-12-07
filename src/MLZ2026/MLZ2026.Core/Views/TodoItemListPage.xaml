@@ -2,17 +2,20 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModel="using:MLZ2026.Core.ViewModels"
-             xmlns:model="using:MLZ2026.Core.Models"
              x:Class="MLZ2026.Core.Views.TodoItemListPage"
-             x:DataType="viewModel:TodoItemListViewModel">
-
+             x:DataType="viewModel:TodoItemListViewModel"
+             >
+    <ContentPage.Resources>
+        <viewModel:IntToBoolConverter x:Key="IntToBool" />
+    </ContentPage.Resources>
+    
     <Grid RowDefinitions="50, Auto, *"
           ColumnDefinitions=".33*, .33*, .25*"
           Padding="10"
           ColumnSpacing="10"
           RowSpacing="10">
 
-        <Entry Placeholder="Title"
+        <Entry Placeholder="Title" x:Name="TitleEntry"
                Grid.Row="0"
                Grid.Column="0"
                Text="{Binding Title }"/>
@@ -23,7 +26,11 @@
         <Button Text="Add"
                 Command="{Binding  AddCommand}"
                 Grid.Row="0"
-                Grid.Column="2"/>
+                Grid.Column="2"
+                IsVisible="{Binding IsConnected}"
+                IsEnabled="{Binding Source={x:Reference TitleEntry},
+                                    Path=Text.Length,
+                                    Converter={StaticResource IntToBool}}" />
 
         <CollectionView Grid.Row="2"
                         Grid.ColumnSpan="3"

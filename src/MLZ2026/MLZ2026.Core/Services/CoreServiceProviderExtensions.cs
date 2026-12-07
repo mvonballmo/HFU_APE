@@ -14,7 +14,7 @@ public static class CoreServiceProviderExtensions
             .AddSingleton<IAppService, AppService>()
             .AddSingleton<DatabaseServiceSettings>()
             .AddSingleton<TodoItemListViewModel>()
-            .AddSingleton<TodoItemListPage>()
+            .AddTransient<TodoItemListPage>()
             .AddTransient<DetailPage>()
             .AddTransient<DetailViewModel>()
             .AddHttpClient();

@@ -28,6 +28,8 @@ public partial class TodoItemListViewModel : ObservableObject
         _networkDetector.ConnectivityChanged += (_, args) => OnConnectivityChanged(args);
     }
 
+    public bool IsConnected => _networkDetector.NetworkAccess == NetworkAccess.Internet;
+
     private bool OnConnectivityChanged(ConnectivityChangedEventArgs args)
     {
         return Connected = args.NetworkAccess == NetworkAccess.Internet;
