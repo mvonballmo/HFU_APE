@@ -1,4 +1,5 @@
 using MLZ2026.Core.ViewModels;
+using MLZ2026.Core.Views;
 
 namespace MLZ2026.Core.Services;
 
@@ -12,7 +13,10 @@ public static class CoreServiceProviderExtensions
             .AddSingleton<INetworkDetector, NetworkDetector>()
             .AddSingleton<IAppService, AppService>()
             .AddSingleton<DatabaseServiceSettings>()
-            .AddTransient<TodoItemViewModel>()
+            .AddSingleton<TodoItemViewModel>()
+            .AddSingleton<MainPage>()
+            .AddTransient<DetailPage>()
+            .AddTransient<DetailViewModel>()
             .AddHttpClient();
     }
 }
