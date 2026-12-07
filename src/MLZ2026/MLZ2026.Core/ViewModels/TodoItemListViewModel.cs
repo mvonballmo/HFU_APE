@@ -12,6 +12,8 @@ public partial class TodoItemListViewModel : ObservableObject
     [ObservableProperty] private ObservableCollection<ViewTodoItem> _items = [];
     [ObservableProperty] private bool _connected = true;
     [ObservableProperty] private string _title = "Todo #1";
+    [ObservableProperty] private DateOnly _dueDate = DateOnly.FromDateTime(DateTime.Today);
+    
     private readonly INetworkDetector _networkDetector;
     private readonly IDialogService _dialogService;
     private readonly IDatabaseServiceFactory _databaseServiceFactory;
@@ -74,7 +76,13 @@ public partial class TodoItemListViewModel : ObservableObject
     [RelayCommand]
     private async Task Delete(ViewTodoItem item)
     {
-        if (!Items.Remove(item))
+        if (Items.Remove(item))
+        {
+            var databaseService = await _databaseServiceFactory.CreateService();
+
+            await databaseService.Insert(ViewTodoItem.ToDatabaseTodoItem(item));
+        }
+        else
         {
             Debug.WriteLine($"Cannot remove {item} because it is not in the list.");
         }

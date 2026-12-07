@@ -22,5 +22,8 @@ public class ViewTodoItem
     }
 
     [Required]
+    [MaxLength(50)]
     public string Title { get; set; } = "";
+
+    public DateTime DueDate { get; set; } = DateTime.Now;
 }
