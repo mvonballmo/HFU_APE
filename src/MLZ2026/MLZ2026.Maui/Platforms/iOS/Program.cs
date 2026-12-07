@@ -1,7 +1,6 @@
-﻿using ObjCRuntime;
-using UIKit;
+﻿using UIKit;
 
-namespace MLZ2026.Maui.App;
+namespace MLZ2026.Maui;
 
 public class Program
 {
