@@ -78,15 +78,20 @@ public partial class TodoItemListViewModel : ObservableObject
     [RelayCommand]
     private async Task Delete(ViewTodoItem item)
     {
-        if (Items.Remove(item))
-        {
-            var databaseService = await _databaseServiceFactory.CreateService();
+        var canDelete = await _dialogService.Ask("Confirm delete", "Are you sure you want to delete this item?");
 
-            await databaseService.Insert(ViewTodoItem.ToDatabaseTodoItem(item));
-        }
-        else
+        if (canDelete)
         {
-            Debug.WriteLine($"Cannot remove {item} because it is not in the list.");
+            if (Items.Remove(item))
+            {
+                var databaseService = await _databaseServiceFactory.CreateService();
+
+                await databaseService.Insert(ViewTodoItem.ToDatabaseTodoItem(item));
+            }
+            else
+            {
+                Debug.WriteLine($"Cannot remove {item} because it is not in the list.");
+            }
         }
     }
 

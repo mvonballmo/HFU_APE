@@ -12,6 +12,7 @@ public static class CoreServiceProviderExtensions
             .AddSingleton<IExternalDataService, ExternalDataService>()
             .AddSingleton<INetworkDetector, NetworkDetector>()
             .AddSingleton<IAppService, AppService>()
+            .AddSingleton<IDialogService, DialogService>()
             .AddSingleton<DatabaseServiceSettings>()
             .AddSingleton<TodoItemListViewModel>()
             .AddTransient<TodoItemListPage>()
