@@ -4,6 +4,7 @@
              xmlns:viewModel="using:MLZ2026.Core.ViewModels"
              x:Class="MLZ2026.Core.Views.TodoItemListPage"
              x:DataType="viewModel:TodoItemListViewModel"
+             x:Name="ThisPage"
              >
     <ContentPage.Resources>
         <viewModel:IntToBoolConverter x:Key="IntToBool" />
@@ -43,14 +44,14 @@
                             <SwipeItems>
                                 <SwipeItem Text="Delete"
                                            BackgroundColor="Red"
-                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:TodoItemListViewModel}}, Path=DeleteCommand}"
+                                           Command="{Binding ViewModel.DeleteCommand, Source={x:Reference ThisPage}}"
                                            CommandParameter="{Binding .}"/>
                             </SwipeItems>
                         </SwipeView.RightItems>
                         <Border Padding="10">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:TodoItemListViewModel}}, Path=SelectCommand}"
+                                    Command="{Binding ViewModel.SelectCommand, Source={x:Reference ThisPage}}"
                                     CommandParameter="{Binding .}"/>
                             </Border.GestureRecognizers>
                             <Border.StrokeShape>

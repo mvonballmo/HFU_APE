@@ -6,8 +6,10 @@ public partial class TodoItemListPage : ContentPage
 {
 	public TodoItemListPage(TodoItemListViewModel viewModel)
 	{
-		InitializeComponent();
+		BindingContext = ViewModel = viewModel;
 		
-		BindingContext = viewModel;
+		InitializeComponent();
 	}
+
+	public TodoItemListViewModel ViewModel { get; set; }
 }
