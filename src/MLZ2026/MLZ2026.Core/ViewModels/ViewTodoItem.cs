@@ -26,4 +26,6 @@ public class ViewTodoItem
     public string Title { get; set; } = "";
 
     public DateTime DueDate { get; set; } = DateTime.Now;
+    
+    public override string ToString() => Title;
 }
