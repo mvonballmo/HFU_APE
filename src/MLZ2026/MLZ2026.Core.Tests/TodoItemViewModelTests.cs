@@ -82,15 +82,19 @@ public class MainViewModelTests : TestsBase
         Assert.That(_testDialogService.LastMessage, Is.EqualTo("Please enter a text"));
     }
 
-    [TestCaseSource(nameof(EmptyTexts))]
-    public void TestCannotDeleteEmptyText(string? text)
+    [Test]
+    public void TestCannotDeleteNonExistentItem()
     {
         var serviceProvider = CreateServiceProvider();
         var viewModel = serviceProvider.GetRequiredService<TodoItemListViewModel>();
+        var item = new ViewTodoItem
+        {
+            Title = "New Item"
+        };
 
-        viewModel.DeleteCommand.Execute(text);
+        viewModel.DeleteCommand.Execute(item);
 
-        Assert.That(_testDialogService.LastMessage, Is.EqualTo("Please enter a text"));
+        Assert.That(_testDialogService.LastMessage, Is.EqualTo($"Cannot remove item [{item}] because it is not in the list."));
     }
 
     [Test]

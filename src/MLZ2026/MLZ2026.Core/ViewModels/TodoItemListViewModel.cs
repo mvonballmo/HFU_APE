@@ -90,7 +90,7 @@ public partial class TodoItemListViewModel : ObservableObject
             }
             else
             {
-                Debug.WriteLine($"Cannot remove {item} because it is not in the list.");
+                await _dialogService.ShowError($"Cannot remove item [{item}] because it is not in the list.");
             }
         }
     }
