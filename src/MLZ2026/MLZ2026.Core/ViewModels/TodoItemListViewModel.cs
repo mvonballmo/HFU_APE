@@ -9,11 +9,13 @@ namespace MLZ2026.Core.ViewModels;
 
 public partial class TodoItemListViewModel : ObservableObject
 {
+    private bool _isInitialized;
+
     [ObservableProperty] private ObservableCollection<ViewTodoItem> _items = [];
     [ObservableProperty] private bool _connected = true;
     [ObservableProperty] private string _title = "Todo #1";
     [ObservableProperty] private DateOnly _dueDate = DateOnly.FromDateTime(DateTime.Today);
-    
+
     private readonly INetworkDetector _networkDetector;
     private readonly IDialogService _dialogService;
     private readonly IDatabaseServiceFactory _databaseServiceFactory;
@@ -23,7 +25,8 @@ public partial class TodoItemListViewModel : ObservableObject
     {
         _networkDetector = networkDetector ?? throw new ArgumentNullException(nameof(networkDetector));
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _databaseServiceFactory = databaseServiceFactory ?? throw new ArgumentNullException(nameof(databaseServiceFactory));
+        _databaseServiceFactory =
+            databaseServiceFactory ?? throw new ArgumentNullException(nameof(databaseServiceFactory));
 
         _networkDetector.ConnectivityChanged += (_, args) => OnConnectivityChanged(args);
     }
@@ -51,6 +54,17 @@ public partial class TodoItemListViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task AppearingAsync()
+    {
+        if (!_isInitialized)
+        {
+            await LoadInitialItems();
+
+            _isInitialized = true;
+        }
+    }
+
+    [RelayCommand]
     private async Task Add()
     {
         if (_networkDetector.NetworkAccess != NetworkAccess.Internet)
@@ -70,7 +84,7 @@ public partial class TodoItemListViewModel : ObservableObject
             Items.Add(item);
 
             var databaseService = await _databaseServiceFactory.CreateService();
-            
+
             await databaseService.Insert(ViewTodoItem.ToDatabaseTodoItem(item));
         }
     }
@@ -102,9 +116,21 @@ public partial class TodoItemListViewModel : ObservableObject
         // Figure out how to test the Shell <https://software-engineering-corner.zuehlke.com/how-to-test-a-net-maui-app-part-1#heading-testing-of-a-view-model>
         await Shell.Current.GoToAsync($"{nameof(DetailPage)}?{nameof(DetailViewModel.Text)}={item}");
     }
-    
+
     private async Task ShowEmptyTextErrorMessage()
     {
         await _dialogService.ShowError("Please enter a text");
+    }
+
+    private async Task LoadInitialItems()
+    {
+        var databaseService = await _databaseServiceFactory.CreateService();
+
+        var items = await databaseService.GetItems().ToListAsync();
+
+        foreach (var item in items)
+        {
+            Items.Add(ViewTodoItem.FromDatabaseTodoItem(item));
+        }
     }
 }

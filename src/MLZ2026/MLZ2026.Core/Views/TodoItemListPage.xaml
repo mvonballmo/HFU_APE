@@ -1,11 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:mct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModel="using:MLZ2026.Core.ViewModels"
              x:Class="MLZ2026.Core.Views.TodoItemListPage"
              x:DataType="viewModel:TodoItemListViewModel"
              x:Name="ThisPage"
              >
+    <ContentPage.Behaviors>
+        <mct:EventToCommandBehavior Command="{Binding AppearingCommand}" EventName="Appearing" />
+    </ContentPage.Behaviors>
+    
     <ContentPage.Resources>
         <viewModel:IntToBoolConverter x:Key="IntToBool" />
     </ContentPage.Resources>
