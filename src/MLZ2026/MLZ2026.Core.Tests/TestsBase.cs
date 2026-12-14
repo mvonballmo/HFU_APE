@@ -21,9 +21,6 @@ public class TestsBase
     
     protected IServiceCollection CreateServiceCollection()
     {
-        _testNetworkDetector.NetworkAccess = NetworkAccess.Internet;
-        _testDialogService.LastMessage = string.Empty;
-
         return new ServiceCollection()
             .AddTestCore()
             .AddSingleton<IDialogService>(_testDialogService)
@@ -31,20 +28,24 @@ public class TestsBase
             .AddSingleton(new DatabaseServiceSettings() { Filename = "test.db" });
     }
 
+    protected record TestMessage(string Title, string Description, string Accept, string Cancel);
+    
     protected class TestDialogService : IDialogService
     {
-        public string LastMessage { get; set; } = string.Empty;
+        public IList<TestMessage> Messages { get; } = [];
+        
+        public string LastMessage => Messages.Count == 0 ? string.Empty : Messages.Last().Description;
         
         public Task Show(string title, string description, string cancel)
         {
-            LastMessage = description;
+            Messages.Add(new TestMessage(title, description, string.Empty, cancel));
 
             return Task.CompletedTask;
         }
 
         public Task<bool> Ask(string title, string description, string accept, string cancel)
         {
-            LastMessage = description;
+            Messages.Add(new TestMessage(title, description, accept, cancel));
 
             return Task.FromResult(true);
         }
